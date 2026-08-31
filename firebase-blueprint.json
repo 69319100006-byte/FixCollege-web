@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile in FixCollege",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "faculty": { "type": "string" },
+        "major": { "type": "string" },
+        "year": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "staff", "technician"] }
+      },
+      "required": ["userId", "name", "role"]
+    },
+    "Ticket": {
+      "title": "Ticket",
+      "description": "Maintenance report ticket",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "building": { "type": "string" },
+        "floor": { "type": "string" },
+        "room": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "priority": { "type": "string" },
+        "status": { "type": "string" },
+        "technicianId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "completedAt": { "type": "string" }
+      },
+      "required": ["ticketId", "title", "category", "building", "status"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User and Staff system notification",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string" },
+        "recipientRole": { "type": "string", "enum": ["staff", "technician", "student", "all"] },
+        "userId": { "type": "string" },
+        "technicianId": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["notificationId", "ticketId", "title", "message", "isRead"]
+    },
+    "RepairLog": {
+      "title": "RepairLog",
+      "description": "Technician repair report log",
+      "type": "object",
+      "properties": {
+        "repairLogId": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "technicianId": { "type": "string" },
+        "detail": { "type": "string" },
+        "parts": { "type": "array" },
+        "laborCost": { "type": "number" },
+        "otherCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "beforeImage": { "type": "string" },
+        "afterImage": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["repairLogId", "ticketId", "technicianId", "detail"]
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "Student satisfaction rating for a completed ticket",
+      "type": "object",
+      "properties": {
+        "ratingId": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "score": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["ratingId", "ticketId", "score"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "entity": "User",
+      "description": "Collection of user accounts"
+    },
+    "tickets": {
+      "entity": "Ticket",
+      "description": "Collection of maintenance tickets"
+    },
+    "notifications": {
+      "entity": "Notification",
+      "description": "Collection of user notifications"
+    },
+    "repair_logs": {
+      "entity": "RepairLog",
+      "description": "Collection of technician repair logs"
+    },
+    "ratings": {
+      "entity": "Rating",
+      "description": "Collection of student ratings"
+    }
+  }
+}

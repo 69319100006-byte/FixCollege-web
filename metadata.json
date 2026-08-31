@@ -1,0 +1,6 @@
+{
+  "name": "FixCollege",
+  "description": "ระบบแจ้งซ่อมและติดตามปัญหาภายในวิทยาลัย",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
